@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TypicodeAPITheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    UserListScreen()
+                    UserListScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
