@@ -29,14 +29,7 @@ import mm.com.wave.intern.typicodeapi.ui.theme.TypicodeAPITheme
 @Composable
 fun UserListScreen(modifier: Modifier = Modifier) {
 
-
-    val apiClient  = ApiClient
-
-
-    val repo = UserRepo(apiClient)
-
-
-    val viewModel = remember { UserListViewModel(repo) }
+    val viewModel = remember { UserListViewModel() }
 
 
 

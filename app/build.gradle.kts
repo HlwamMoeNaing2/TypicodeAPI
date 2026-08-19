@@ -1,6 +1,12 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+
+    // For dependency injection (Dagger Hilt)
+    alias(libs.plugins.google.dagger.hilt.android)
+
+    // For KSP — code generation (Room, Moshi, Hilt)
+    alias(libs.plugins.google.devtools.ksp)
 }
 
 android {
@@ -55,4 +61,47 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+
+
+
+    // For Kotlin Coroutines — tests
+    testImplementation(libs.kotlinx.coroutines.test)
+    // For Kotlin Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.kotlinx.coroutines.core)
+//    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+//    implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+
+
+
+
+    implementation(libs.androidx.lifecycle.viewmodel.compose) // Compose aware view model
+
+
+
+
+    implementation("com.squareup.retrofit2:retrofit:2.11.0") // android network lib
+
+    // Moshi converter
+    implementation("com.squareup.retrofit2:converter-moshi:2.11.0")// Byte to java /kotlin
+
+    // Moshi
+    implementation("com.squareup.moshi:moshi:1.15.1")// Byte to java /kotlin
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.1") // Byte to java /kotlin
+
+    // Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1") //  For async operation
+    implementation("androidx.navigation:navigation-compose:2.8.0") // Navigation
+
+
+    // For dependency injection (Dagger Hilt)
+    implementation(libs.hilt.android)
+    implementation(libs.hilt.navigation.compose)
+    "ksp"(libs.hilt.android.compiler)
+
+    implementation(libs.okhttp) // For http url intercept
+
+    implementation(libs.okhttp.logging) // For api log
 }

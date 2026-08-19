@@ -12,9 +12,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import dagger.hilt.android.AndroidEntryPoint
+import mm.com.wave.intern.typicodeapi.screens.PostListScreen
 import mm.com.wave.intern.typicodeapi.screens.UserListScreen
 import mm.com.wave.intern.typicodeapi.ui.theme.TypicodeAPITheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,7 +25,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             TypicodeAPITheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    UserListScreen(modifier = Modifier.padding(innerPadding))
+                    val test = innerPadding
+                  //  UserListScreen(modifier = Modifier.padding(innerPadding))
+                    PostListScreen()
                 }
             }
         }

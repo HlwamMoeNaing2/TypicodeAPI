@@ -4,7 +4,7 @@ import mm.com.wave.intern.typicodeapi.data.ApiClient
 import mm.com.wave.intern.typicodeapi.model.UserModel
 import org.json.JSONArray
 
-class UserRepo(private val apiService:ApiClient) {
+class UserRepo() {
     fun getUsers(): List<UserModel> {
         val response = ApiClient.get("users")
         return parseUsers(response)

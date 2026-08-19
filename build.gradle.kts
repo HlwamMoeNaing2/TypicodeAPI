@@ -2,4 +2,10 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+
+    // For dependency injection (Dagger Hilt)
+    alias(libs.plugins.google.dagger.hilt.android) apply false
+
+    // For KSP — code generation (Room, Moshi, Hilt)
+    alias(libs.plugins.google.devtools.ksp) apply false
 }
