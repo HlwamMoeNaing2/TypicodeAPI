@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
+import mm.com.wave.intern.typicodeapi.data.UiState
 import mm.com.wave.intern.typicodeapi.model.Post
 import mm.com.wave.intern.typicodeapi.ui.theme.TypicodeAPITheme
 
@@ -37,6 +39,43 @@ fun PostListScreen(
 
     val posts by viewModel.post.collectAsStateWithLifecycle()
 
+
+    when(posts){
+        is UiState.Error -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                val errorMessage = (posts as UiState.Error).message
+                Text(errorMessage)
+            }
+        }
+
+        UiState.Idle -> Unit
+        UiState.Loading -> {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        }
+        is UiState.Success -> {
+            val posts = (posts as UiState.Success).data
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(posts) { post ->
+                        PostCard(post){
+                            //  controller.navigate(ScreenRoutes.PostDetail.createRouteForDetail(post.id))
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+   /*
+   old
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         LazyColumn(
             modifier = Modifier
@@ -52,6 +91,7 @@ fun PostListScreen(
         }
 
     }
+    */
 }
 
 
