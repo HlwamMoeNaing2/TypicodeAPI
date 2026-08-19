@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mm.com.wave.intern.typicodeapi.data.ApiClient
 import mm.com.wave.intern.typicodeapi.model.UserModel
 import mm.com.wave.intern.typicodeapi.repo.UserRepo
 import mm.com.wave.intern.typicodeapi.ui.theme.TypicodeAPITheme

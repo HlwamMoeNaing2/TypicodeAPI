@@ -35,7 +35,6 @@ fun PostListScreen(
    viewModel: PostListViewModel = hiltViewModel()
 ) {
 
-
     val posts by viewModel.post.collectAsStateWithLifecycle()
 
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
