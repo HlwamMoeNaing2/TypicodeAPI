@@ -12,8 +12,8 @@ import kotlinx.coroutines.withContext
 import mm.com.wave.intern.typicodeapi.model.UserModel
 import mm.com.wave.intern.typicodeapi.repo.UserRepo
 
-class UserListViewModel : ViewModel() {
-    private val repo = UserRepo()
+class UserListViewModel(private val repo: UserRepo) : ViewModel() {
+
 
     var users by mutableStateOf<List<UserModel>>(emptyList())
         private set
